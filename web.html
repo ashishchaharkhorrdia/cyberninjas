@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Projects - Full Playlist</title>
+    <link rel="stylesheet" href="styl.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="website icon " type="png" href="images/mask.png
+    ">
+</head>
+<body>
+    <div class="loader-container">
+        <img src="images/3d.gif" alt="Loading...">
+    </div>
+    <header class="header">
+        <div class="logo-container">
+            <img src="images/mask1.png" alt="Logo " class="logo logo1"><img src="images/logo2.png" alt="Logo" class="logo">
+        </div>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="Cource.html" class="active">Course</a>
+            <a href="index.html#contact">Help</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Web Development Projects</h1>
+        <p>Complete video lectures, notes, and source code.</p>
+        
+    </section>
+
+    <!-- Lecture 1 -->
+    <section class="course-module">
+        <h2 class="module-title">Modern Digital Clock</h2>
+        <div class="top-row">
+            <div class="video-notes-col">
+                <div class="video-wrapper" style="width: 100%; flex: none;">
+                    <iframe src="https://www.youtube.com/embed/f0p2s44GPR4?si=XZBLOzfjC-NV0mKt" title="Lecture 1" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="notes-section">
+                    <!-- <h3><i class="fa-solid fa-book"></i> Class Notes</h3>
+                    <p>Basics of Python syntax and installation.</p> -->
+                    <div class="pdf-container">
+                        <a href="https://teal-begonia-147855.netlify.app/" target="_blank" class="download-btn">Visit <i class="fa-solid fa-external-link-alt"></i></a>
+                        <a href="audio/mixkit-classic-alarm-995.wav" class="download-btn" style="margin-left: 10px;">Download Audio <i class="fa-solid fa-download"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="code-section">
+                <h3><i class="fa-solid fa-code"></i> Source Code</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>HTML</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Modern Digital Clock &amp; Alarms&lt;/title&gt;
+    &lt;link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&amp;family=Roboto:wght@300;400;500&amp;family=VT323&amp;display=swap" rel="stylesheet"&gt;
+    &lt;style&gt;
+        :root {
+            --primary-color: #00f2ff;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #ffffff;
+            --danger-color: #ff4757;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 350px;
+            position: relative;
+            z-index: 1;
+        }
+
+        #clock {
+            font-family: 'VT323', monospace;
+            font-size: 80px;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 50px;
+            padding: 10px;
+            background: #2c2c2c;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+            font-family: 'VT323', monospace;
+            font-size: 24px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #addAlarmBtn {
+            background-color: var(--primary-color);
+            color: #000;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        #stopAlarmBtn {
+            background-color: var(--danger-color);
+            color: white;
+            width: 100%;
+            display: none;
+            animation: pulse 1s infinite;
+        }
+
+        .alarm-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .alarm-item {
+            background: #2c2c2c;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'VT323', monospace;
+            font-size: 22px;
+        }
+
+        .delete-btn {
+            background: transparent;
+            color: var(--danger-color);
+            padding: 5px;
+            font-size: 18px;
+        }
+
+        .delete-btn:hover {
+            color: #ff6b81;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 71, 87, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+        
+        /* Scrollbar styling */
+        .alarm-list::-webkit-scrollbar {
+            width: 5px;
+        }
+        .alarm-list::-webkit-scrollbar-thumb {
+            background: #444; 
+            border-radius: 5px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;div class="container"&gt;
+        &lt;div id="clock"&gt;00:00:00&lt;/div&gt;
+
+        &lt;div class="input-group"&gt;
+            &lt;input type="number" id="hour" placeholder="HH" min="0" max="23" value="00"&gt;
+            &lt;input type="number" id="minute" placeholder="MM" min="0" max="59" value="00"&gt;
+            &lt;input type="number" id="second" placeholder="SS" min="0" max="59" value="00"&gt;
+        &lt;/div&gt;
+
+        &lt;button id="addAlarmBtn" onclick="addAlarm()"&gt;Add Alarm&lt;/button&gt;
+        &lt;button id="stopAlarmBtn" onclick="stopAlarm()"&gt;STOP ALARM&lt;/button&gt;
+
+        &lt;ul class="alarm-list" id="alarmList"&gt;
+            &lt;!-- Alarms will appear here --&gt;
+        &lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Ensure you have an 'alarm.mp3' file in the same directory --&gt;
+    &lt;audio id="alarmSound" src="mixkit-classic-alarm-995.wav" loop&gt;&lt;/audio&gt;
+
+    &lt;script&gt;
+        let alarms = [];
+        let isRinging = false;
+        const audio = document.getElementById('alarmSound');
+        const alarmListEl = document.getElementById('alarmList');
+
+        function updateTime() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            const currentTime = `${h}:${m}:${s}`;
+
+            document.getElementById('clock').innerText = currentTime;
+
+            // Check alarms
+            const alarmsTriggered = alarms.filter(a =&gt; a.time === currentTime);
+            if (alarmsTriggered.length &gt; 0 &amp;&amp; !isRinging) {
+                startAlarm();
+                // Remove triggered alarms from the list
+                alarms = alarms.filter(a =&gt; a.time !== currentTime);
+                renderAlarms();
+            }
+        }
+
+        function startAlarm() {
+            isRinging = true;
+            audio.play().catch(e =&gt; console.error("Audio play failed:", e));
+            document.getElementById('addAlarmBtn').style.display = 'none';
+            document.getElementById('stopAlarmBtn').style.display = 'block';
+        }
+
+        function stopAlarm() {
+            isRinging = false;
+            audio.pause();
+            audio.currentTime = 0;
+            document.getElementById('addAlarmBtn').style.display = 'block';
+            document.getElementById('stopAlarmBtn').style.display = 'none';
+        }
+
+        function addAlarm() {
+            const h = String(document.getElementById('hour').value).padStart(2, '0');
+            const m = String(document.getElementById('minute').value).padStart(2, '0');
+            const s = String(document.getElementById('second').value).padStart(2, '0');
+            
+            const timeString = `${h}:${m}:${s}`;
+            
+            // Prevent duplicates
+            if (alarms.some(a =&gt; a.time === timeString)) {
+                alert("Alarm already set for this time!");
+                return;
+            }
+
+            alarms.push({ time: timeString });
+            alarms.sort((a, b) =&gt; a.time.localeCompare(b.time)); // Sort by time
+            renderAlarms();
+            
+            // Unlock audio on user interaction (for browsers that block autoplay)
+            if (audio.paused) {
+                audio.play().then(() =&gt; {
+                    audio.pause();
+                    audio.currentTime = 0;
+                }).catch(e =&gt; {});
+            }
+        }
+
+        function removeAlarm(index) {
+            alarms.splice(index, 1);
+            renderAlarms();
+        }
+
+        function renderAlarms() {
+            alarmListEl.innerHTML = '';
+            alarms.forEach((alarm, index) =&gt; {
+                const li = document.createElement('li');
+                li.className = 'alarm-item';
+                li.innerHTML = `
+                    &lt;span&gt;${alarm.time}&lt;/span&gt;
+                    &lt;button class="delete-btn" onclick="removeAlarm(${index})"&gt;&times;&lt;/button&gt;
+                `;
+                alarmListEl.appendChild(li);
+            });
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime(); // Initial call to avoid 1s delay
+    &lt;/script&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                </div>
+                <div class="code-container" style="margin-top: 20px;">
+                    <div class="code-header">
+                        <span>CSS</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-css">body { background-color: #f4f4f4; } h1 { color: #333; }</code></pre>
+                </div>
+                <div class="code-container" style="margin-top: 20px;">
+                    <div class="code-header">
+                        <span>JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-javascript">document.addEventListener('DOMContentLoaded', function() {
+  var div = document.createElement('div'),
+      canvas = document.createElement('canvas'),    
+      ctx = canvas.getContext('2d'),
+      w,
+      h,
+      msTimer = 0.0,
+      lightningTimer,
+      lightningAlpha,
+      rainArr = [50],
+      rainSpeed = 4;
+
+  // initialize
+  function init() {
+    document.body.appendChild(div);
+    div.style.position = "fixed";
+    div.appendChild(canvas);
+    UpdatePosition();
+    create_rain();
+    lightningTimer = 8000.0;
+    lightningAlpha = 0.0;
+
+    // 1 frame every 30ms
+    if (typeof game_loop != "undefined") clearInterval(game_loop);
+    game_loop = setInterval(mainLoop, 30);
+  }
+  init();
+
+  function create_rain() {
+    var length = 500;
+    rainArr = []; //Empty array to start with
+    for (var i = length - 1; i >= 0; i--) {
+      rainArr.push({
+        x: 1,
+        y: 0,
+        z: 0
+      });
+    }
+
+    for (var j = 0; j < 500; j++) {
+      rainArr[j].x = Math.floor((Math.random() * 820) - 9);
+      rainArr[j].y = Math.floor((Math.random() * 520) - 9);
+      rainArr[j].z = Math.floor((Math.random() * 2) + 1);
+      rainArr[j].w = Math.floor((Math.random() * 3) + 2);
+    }
+  }
+
+  function mainLoop() {
+    UpdatePosition();
+    msTimer += 30;
+
+    if (lightningTimer < 0.0)  {
+      lightningTimer = 8000.0;
+    }
+    else {
+      lightningTimer -= 30.0;
+    }    
+
+    ctx.fillStyle = "#202426";
+    ctx.fillRect(0,0,w,h);
+
+    sidewalk();
+    road();
+    lamp();        
+    rain();
+
+    if (lightningTimer < 500.0) {
+      weather(lightningTimer);
+    }
+
+    ctx.fillStyle = 'rgba(255, 255, 255, .1)';
+    ctx.font = '30px Sans-Serif';
+    ctx.fillText("Ashish", w - 150, 492);    
+  }
+  
+  
+  // canvas positioning and sizing
+  function UpdatePosition () {
+    var bodyWidth = document.documentElement.clientWidth,
+        bodyHeight = document.documentElement.clientHeight;
+    w = canvas.width = Math.max(500,bodyWidth);
+    h = canvas.height = Math.max(320,bodyHeight);
+    div.style.left=div.style.right=
+      div.style.top=div.style.bottom="0";
+  }
+
+  // lamp visuals
+  function lamp() {
+    var grd = ctx.createLinearGradient(150, 210, 150, 500);
+    grd.addColorStop(0.000, 'rgba(60, 60, 60, 1.000)');
+    grd.addColorStop(0.2, 'rgba(80, 80, 80, 1.000)');
+    grd.addColorStop(1, 'rgba(45, 45, 45, 1.000)');        
+    ctx.fillStyle = grd;
+    ctx.fillRect(247, 210, 6, 290);
+
+    var grdOuterHigh = ctx.createLinearGradient(150, 210, 150, 500);        
+    grdOuterHigh.addColorStop(0.000, 'rgba(65, 65, 65, 1.000)');
+    grdOuterHigh.addColorStop(0.2, 'rgba(95, 95, 95, 1.000)');
+    grdOuterHigh.addColorStop(1, 'rgba(47, 47, 47, 1.000)');
+    ctx.fillStyle = grdOuterHigh;
+    ctx.fillRect(246, 210, 1, 290);
+
+    var grdOuterLow = ctx.createLinearGradient(150, 210, 150, 500);        
+    grdOuterLow.addColorStop(0.000, 'rgba(45, 45, 45, 1.000)');
+    grdOuterLow.addColorStop(0.2, 'rgba(60, 60, 60, 1.000)');
+    grdOuterLow.addColorStop(1, 'rgba(43, 43, 43, 1.000)');
+    ctx.fillStyle = grdOuterLow;
+    ctx.fillRect(253, 210, 1, 290);
+
+    // glow modified by time passed
+    var sinGlowMod = 5 * Math.sin(msTimer / 200);
+    var cosGlowMod = 5 * Math.cos((msTimer + 0.5 * sinGlowMod) / 200);        
+    var grdGlow = ctx.createRadialGradient(250, 200, 0, 247 + sinGlowMod,
+                                           400, 206 + cosGlowMod);
+    grdGlow.addColorStop(0.000, 'rgba(220, 240, 160, 1)');
+    grdGlow.addColorStop(0.2, 'rgba(180, 240, 160, 0.4)');
+    grdGlow.addColorStop(0.4, 'rgba(140, 240, 160, 0.2)');
+    grdGlow.addColorStop(1, 'rgba(140, 240, 160, 0)');
+    ctx.fillStyle = grdGlow;
+    ctx.fillRect(0, 0, 500, 500);
+  }
+
+  // function to position and color each rain drop
+  // TODO: optimize - group raindrops together
+  function rain() {   
+    for (var i = 0; i < 500; i++) {
+      if  (rainArr[i].y >= 482) {
+        rainArr[i].y-=500;
+      }
+      if  (rainArr[i].x < -10) {
+        rainArr[i].x+=w;
+      }
+      else {
+        rainArr[i].y += rainArr[i].w * rainSpeed;
+        rainArr[i].x -= 5 + Math.floor(rainArr[i].y / 250) - rainArr[i].w;
+      }
+
+      var grd = ctx.createRadialGradient(250, 450, 140, 250, 300, 600);
+      grd.addColorStop(0.000, 'rgba(100, 170, 160, 0.2)');
+      grd.addColorStop(0.1, 'rgba(100, 160, 160, 0.12)');
+      grd.addColorStop(0.2, 'rgba(100, 150, 150, 0.1)');
+      grd.addColorStop(1, 'rgba(100, 140, 140, .08)');
+      ctx.fillStyle = grd;
+      ctx.fillRect(rainArr[i].x, rainArr[i].y, rainArr[i].z, 4);
+    }
+  }
+  
+  // sidewalk visuals
+  function sidewalk()
+  {
+    ctx.fillStyle = '#343A34';
+    ctx.fillRect(0,500,w,10);
+    var grd = ctx.createRadialGradient(250, 500, 0,
+                                       250, 500, 150);
+    grd.addColorStop(0.0, 'rgba(32, 36, 38, .0)');
+    grd.addColorStop(0.2, 'rgba(32, 36, 38, 0.1)');
+    grd.addColorStop(0.6, 'rgba(32, 36, 38, 0.2)');
+    grd.addColorStop(0.8, 'rgba(32, 36, 38, 0.6)');
+    grd.addColorStop(1, 'rgba(32, 34, 38, .8)');
+    ctx.fillStyle = grd;
+    ctx.fillRect(0,500,w,10);
+    
+    ctx.fillStyle = '#343A34';
+    ctx.fillRect(0,510,w,10);
+    grd = ctx.createRadialGradient(250, 500, 0,
+                                       250, 500, 150);
+    grd.addColorStop(0.0, 'rgba(32, 36, 38, 0.7)');
+    grd.addColorStop(0.2, 'rgba(32, 36, 38, 0.8)');
+    grd.addColorStop(0.4, 'rgba(32, 36, 38, 0.85)');
+    grd.addColorStop(1, 'rgba(32, 34, 38, .9)');
+    ctx.fillStyle = grd;
+    ctx.fillRect(0,510,w,10);
+  }
+  
+  
+  // road visuals
+  function road() {
+    ctx.fillStyle = '#202224';
+    ctx.fillRect(0,520,w,h-520);
+  }
+
+  // function to create a lightning effect on a timer
+  function weather(_lTimer) {
+
+    lightningAlpha = 0.0;
+
+    if ( _lTimer > 350.0) {
+      lightningAlpha = (500.0 - _lTimer) * 0.004;
+    }
+
+    else if (_lTimer < 350.0 && _lTimer > 250.0) {
+      lightningAlpha = (_lTimer - 250.0) * 0.006;
+    }    
+
+    else if (_lTimer < 250.0 && _lTimer >= 100.0) {
+      lightningAlpha = (250.0 - _lTimer) * 0.004;
+    }
+
+    else if (_lTimer < 100.0 && _lTimer >= 0.0) {
+      lightningAlpha = _lTimer * 0.006;
+    }
+
+    if (lightningAlpha > 0.0) {
+      ctx.fillStyle = 'rgba(250, 250, 245, ' + lightningAlpha + ')';
+      ctx.fillRect(0,0,w,h);
+    }
+  }
+});</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lecture 2 -->
+    <section class="course-module">
+        <h2 class="module-title">ZoDoc Clinic</h2>
+        <div class="top-row">
+            <div class="video-notes-col">
+                <div class="video-wrapper" style="width: 100%; flex: none;">
+                    <iframe src="https://www.youtube.com/embed/1PLwKb8eXr8?si=ljAsazHm3bFYIZR5" title="Lecture 2" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="notes-section">
+                    <h3><i class="fa-solid fa-book"></i> Class Notes</h3>
+                    <p>Understanding strings, integers, and booleans.</p>
+                    <div class="pdf-container">
+                        <a href="#" target="_blank" class="download-btn">Visit <i class="fa-solid fa-external-link-alt"></i></a>
+                        <a href="#" class="download-btn" style="margin-left: 10px;">Download apk <i class="fa-solid fa-download"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="code-section">
+                <h3><i class="fa-solid fa-code"></i> Source Code</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Node.js</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-javascript">
+
+                    
+</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lecture 3 -->
+    <!-- <section class="course-module">
+        <h2 class="module-title">Lecture 3: Control Flow (If/Else)</h2>
+        <div class="top-row">
+            <div class="video-notes-col">
+                <div class="video-wrapper" style="width: 100%; flex: none;">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Lecture 3" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="notes-section">
+                    <h3><i class="fa-solid fa-book"></i> Class Notes</h3>
+                    <p>Logic and conditional statements.</p>
+                    <div class="pdf-container">
+                        <a href="notes3.pdf" target="_blank" class="download-btn">Visit <i class="fa-solid fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="code-section">
+                <h3><i class="fa-solid fa-code"></i> Source Code</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-python">if age >= 18:
+    print("Adult")
+else:
+    print("Minor")</code></pre>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Lecture 4 -->
+    <!-- <section class="course-module">
+        <h2 class="module-title">Lecture 4: Loops (For & While)</h2>
+        <div class="top-row">
+            <div class="video-notes-col">
+                <div class="video-wrapper" style="width: 100%; flex: none;">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Lecture 4" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="notes-section">
+                    <h3><i class="fa-solid fa-book"></i> Class Notes</h3>
+                    <p>Iterating through lists and ranges.</p>
+                    <div class="pdf-container">
+                        <a href="notes4.pdf" target="_blank" class="download-btn">Visit <i class="fa-solid fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="code-section">
+                <h3><i class="fa-solid fa-code"></i> Source Code</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-python">for i in range(5):
+    print(i)
+
+while x > 0:
+    print(x)
+    x -= 1</code></pre>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Lecture 5 -->
+    <!-- <section class="course-module">
+        <h2 class="module-title">Lecture 5: Functions</h2>
+        <div class="top-row">
+            <div class="video-notes-col">
+                <div class="video-wrapper" style="width: 100%; flex: none;">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Lecture 5" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="notes-section">
+                    <h3><i class="fa-solid fa-book"></i> Class Notes</h3>
+                    <p>Creating reusable blocks of code.</p>
+                    <div class="pdf-container">
+                        <a href="notes5.pdf" target="_blank" class="download-btn">Visit <i class="fa-solid fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="code-section">
+                <h3><i class="fa-solid fa-code"></i> Source Code</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-python">def greet(name):
+    return "Hello " + name
+
+print(greet("Ashish"))</code></pre>
+                </div>
+            </div>
+        </div>
+    </section> -->
+
+    <footer>
+            <div class="footer-content">
+                <!-- Logo -->
+                <img src="images/3d.gif" alt="Your Logo" class="footer-logo">
+    
+                <p>&copy; CyberNinjas 2024-2026| All Rights Reserved</p>
+                <div class="social-links">
+                    <a href="https://github.com/yourusername">GitHub</a>
+                    <a href="https://linkedin.com/in/yourusername">LinkedIn</a>
+                    <a href="mailto:your.email@example.com">Email</a>
+                    <a href="https://ashish-chahar.netlify.app/">Portfolio</a>
+                </div>
+            </div>
+    </footer>
+
+    <script>
+        function togglePreview(id, fileUrl) {
+            var iframe = document.getElementById(id);
+            
+            // If a file path is provided and the iframe is empty, set the source
+            if (fileUrl && !iframe.getAttribute('src')) {
+                iframe.src = fileUrl;
+            }
+            
+            if (iframe.style.display === "none") {
+                iframe.style.display = "block";
+            } else {
+                iframe.style.display = "none";
+            }
+        }
+        
+function copyCode(button) {
+    const codeContainer = button.closest('.code-container');
+    const preBlock = codeContainer.querySelector('pre');
+    const codeText = preBlock.textContent.trim();
+
+    navigator.clipboard.writeText(codeText)
+        .then(() => {
+            button.innerHTML = 'Copied! <i class="fa-solid fa-check"></i>';
+            setTimeout(() => {
+                button.innerHTML = 'Copy <i class="fa-solid fa-copy"></i>';
+            }, 2000);
+        })
+        .catch(err => {
+            console.error("Copy failed:", err);
+        });
+}
+        
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="scripts1.js"></script>
+</body>
+</html>

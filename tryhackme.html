@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TryHackMe - Full Playlist</title>
+    <link rel="stylesheet" href="styl.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <link rel="website icon " type="png" href="images/mask.png
+    ">
+</head>
+<body>
+    <div class="loader-container">
+        <img src="images/3d.gif" alt="Loading...">
+    </div>
+    <header class="header">
+        <div class="logo-container">
+            <img src="images/mask1.png" alt="Logo " class="logo logo1"><img src="images/logo2.png" alt="Logo" class="logo">
+        </div>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="Cource.html" class="active">Course</a>
+            <a href="index.html#contact">Help</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>TRYHACKME Masterclass</h1>
+        <p>Complete video lectures, notes, and source code.</p>
+        
+    </section>
+
+    <!-- Lecture 1 -->
+    <section class="course-module">
+        <h2 class="module-title">Lecture 1: Introduction to TRYHACKME</h2>
+        <div class="top-row">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/TEX3mGgpWEw?si=Ps6TFDmGCtNZ-AUo" title="Lecture 1" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="code-section">
+                <h3><i class="fa-solid fa-code"></i> Flages </h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Flags</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-flag">
+                        ....{..........._.......}
+                    </code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="notes-section">
+            <h3><i class="fa-solid fa-book"></i> Hacking Room </h3>
+            <p>Tutorial on the basics of TRYHACKME.</p>
+            <div class="pdf-container">
+                <a href="https://tryhackme.com/" target="_blank" class="download-btn">Join Room <i class="fa-solid fa-external-link-alt"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lecture 2 -->
+    <!-- <section class="course-module">
+        <h2 class="module-title">Lecture 2: Variables & Data Types</h2>
+        <div class="top-row">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Lecture 2" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="code-section">
+                <h3><i class="fa-solid fa-code"></i> Source Code</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-python">name = "Ashish"
+age = 22
+is_student = True
+print(f"{name} is {age} years old")
+</code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="notes-section">
+            <h3><i class="fa-solid fa-book"></i> Hacking Room</h3>
+            <p>Understanding strings, integers, and booleans.</p>
+            <div class="pdf-container">
+                <a href="#" target="_blank" class="download-btn">Join Room <i class="fa-solid fa-external-link-alt"></i></a>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Lecture 3 -->
+    <!-- <section class="course-module">
+        <h2 class="module-title">Lecture 3: Control Flow (If/Else)</h2>
+        <div class="top-row">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Lecture 3" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="code-section">
+                <h3><i class="fa-solid fa-code"></i> Source Code</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-python">if age >= 18:
+    print("Adult")
+else:
+    print("Minor")</code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="notes-section">
+            <h3><i class="fa-solid fa-book"></i> Hacking Room</h3>
+            <p>Logic and conditional statements.</p>
+            <div class="pdf-container">
+                <a href="#" target="_blank" class="download-btn">Join Room <i class="fa-solid fa-external-link-alt"></i></a>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Lecture 4 -->
+    <!-- <section class="course-module">
+        <h2 class="module-title">Lecture 4: Loops (For & While)</h2>
+        <div class="top-row">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Lecture 4" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="code-section">
+                <h3><i class="fa-solid fa-code"></i> Source Code</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-python">for i in range(5):
+    print(i)
+
+while x > 0:
+    print(x)
+    x -= 1</code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="notes-section">
+            <h3><i class="fa-solid fa-book"></i> Hacking Room</h3>
+            <p>Iterating through lists and ranges.</p>
+            <div class="pdf-container">
+                <a href="#" target="_blank" class="download-btn">Join Room <i class="fa-solid fa-external-link-alt"></i></a>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Lecture 5 -->
+    <!-- <section class="course-module">
+        <h2 class="module-title">Lecture 5: Functions</h2>
+        <div class="top-row">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Lecture 5" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="code-section">
+                <h3><i class="fa-solid fa-code"></i> Source Code</h3>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Python</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy <i class="fa-solid fa-copy"></i></button>
+                    </div>
+                    <pre><code class="language-python">def greet(name):
+    return "Hello " + name
+
+print(greet("Ashish"))</code></pre>
+                </div>
+            </div>
+        </div>
+        <div class="notes-section">
+            <h3><i class="fa-solid fa-book"></i> Hacking Room</h3>
+            <p>Creating reusable blocks of code.</p>
+            <div class="pdf-container">
+                <a href="#" target="_blank" class="download-btn">Join Room <i class="fa-solid fa-external-link-alt"></i></a>
+            </div>
+        </div>
+    </section> -->
+
+    <footer>
+            <div class="footer-content">
+                <!-- Logo -->
+                <img src="images/3d.gif" alt="Your Logo" class="footer-logo">
+    
+                <p>&copy; CyberNinjas 2024-2026| All Rights Reserved</p>
+                <div class="social-links">
+                    <a href="https://github.com/yourusername">GitHub</a>
+                    <a href="https://linkedin.com/in/yourusername">LinkedIn</a>
+                    <a href="mailto:your.email@example.com">Email</a>
+                    <a href="https://ashish-chahar.netlify.app/">Portfolio</a>
+                </div>
+            </div>
+    </footer>
+
+    <script>
+        function togglePreview(id, fileUrl) {
+            var iframe = document.getElementById(id);
+            
+            // If a file path is provided and the iframe is empty, set the source
+            if (fileUrl && !iframe.getAttribute('src')) {
+                iframe.src = fileUrl;
+            }
+            
+            if (iframe.style.display === "none") {
+                iframe.style.display = "block";
+            } else {
+                iframe.style.display = "none";
+            }
+        }
+        
+function copyCode(button) {
+    const codeContainer = button.closest('.code-container');
+    const preBlock = codeContainer.querySelector('pre');
+    const codeText = preBlock.textContent.trim();
+
+    navigator.clipboard.writeText(codeText)
+        .then(() => {
+            button.innerHTML = 'Copied! <i class="fa-solid fa-check"></i>';
+            setTimeout(() => {
+                button.innerHTML = 'Copy <i class="fa-solid fa-copy"></i>';
+            }, 2000);
+        })
+        .catch(err => {
+            console.error("Copy failed:", err);
+        });
+}
+        
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="scripts1.js"></script>
+</body>
+</html>
