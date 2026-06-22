@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Stack Learning Hub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-overlay"></div>
+
+  <header class="header navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <img src="../images/logo.png" alt="Logo" class="brand-logo">
+        <span>CyberNinjas</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#languages">Languages</a></li>
+          <li class="nav-item"><a class="nav-link" href="#syllabus">Modules</a></li>
+          <li class="nav-item"><a class="nav-link" href="#roadmap">Roadmap</a></li>
+          <li class="nav-item"><a class="nav-link" href="#resources">Resources</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Exercises</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lab">Live Labs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="btn btn-primary btn-sm ms-2" href="#start">Start Learning</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-section" id="home">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="../bg/1.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <span class="badge tech-badge">FULL STACK DEVELOPMENT</span>
+          <h1>Build Real Websites with <span>HTML</span>, <span>CSS</span>, <span>JS</span> & <span>Bootstrap</span></h1>
+          <p>Master front-end technologies step by step with practical examples, projects, and beginner-friendly lessons.</p>
+          <div class="d-flex gap-3 flex-wrap mb-4">
+            <a href="#start" class="btn btn-primary px-4 py-2">Start Learning</a>
+            <a href="#languages" class="btn btn-outline-light px-4 py-2">Explore Languages</a>
+          </div>
+          <div class="stats-row d-flex gap-4 flex-wrap">
+            <div><strong>50+</strong><span>Lessons</span></div>
+            <div><strong>12</strong><span>Projects</span></div>
+            <div><strong>4</strong><span>Core Languages</span></div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="hero-card">
+            <img src="../images/tech.png" alt="Developer Illustration">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="start">
+    <div class="container">
+      <div class="section-heading text-center mb-5">
+        <span class="badge tech-badge">LEARNING PATH</span>
+        <h2>What you'll learn</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="info-card">
+            <i class="fa-brands fa-html5"></i>
+            <h4>HTML</h4>
+            <p>Structure pages using headings, lists, forms, tables, and semantic tags.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="info-card">
+            <i class="fa-brands fa-css3-alt"></i>
+            <h4>CSS</h4>
+            <p>Style layouts, colors, spacing, animations, and responsive screens.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="info-card">
+            <i class="fa-brands fa-js"></i>
+            <h4>JavaScript</h4>
+            <p>Add logic, DOM interactions, validation, and dynamic behavior.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="info-card">
+            <i class="fa-brands fa-bootstrap"></i>
+            <h4>Bootstrap</h4>
+            <p>Build fast, responsive UI components with ready-made design patterns.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="languages">
+    <div class="container">
+      <div class="section-heading text-center mb-4">
+        <span class="badge tech-badge">CORE LANGUAGES</span>
+        <h2>Properties, usage & examples</h2>
+      </div>
+      <div class="lang-switcher text-center mb-4">
+        <button class="lang-btn active" data-target="html">HTML</button>
+        <button class="lang-btn" data-target="css">CSS</button>
+        <button class="lang-btn" data-target="js">JavaScript</button>
+        <button class="lang-btn" data-target="bs">Bootstrap</button>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="lang-panel active" id="html">
+            <div class="lang-card">
+              <h3>HTML</h3>
+              <ul>
+                <li>Builds page structure using tags and elements</li>
+                <li>Uses headings, paragraphs, lists, media, links, forms</li>
+                <li>Important for accessibility, SEO, and semantic markup</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lang-panel" id="css">
+            <div class="lang-card">
+              <h3>CSS</h3>
+              <ul>
+                <li>Controls layout, spacing, colors, typography, and visuals</li>
+                <li>Supports selectors, classes, pseudo-elements, and animations</li>
+                <li>Used to make websites responsive and attractive</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lang-panel" id="js">
+            <div class="lang-card">
+              <h3>JavaScript</h3>
+              <ul>
+                <li>Adds interactivity, validation, and dynamic behavior</li>
+                <li>Works with events, arrays, functions, objects, and APIs</li>
+                <li>Essential for modern web apps and user interaction</li>
+              </ul>
+            </div>
+          </div>
+          <div class="lang-panel" id="bs">
+            <div class="lang-card">
+              <h3>Bootstrap</h3>
+              <ul>
+                <li>Provides a ready-made responsive grid and components</li>
+                <li>Includes navbar, cards, buttons, forms, modals, alerts</li>
+                <li>Helps students build professional layouts quicker</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="code-panel">
+            <div class="code-header">
+              <span></span><span></span><span></span>
+            </div>
+            <pre><code id="code-example">&lt;h1&gt;Welcome to CyberNinjas&lt;/h1&gt;
+&lt;p&gt;Learn web development step by step.&lt;/p&gt;
+&lt;a href="#start"&gt;Start Now&lt;/a&gt;</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="syllabus">
+    <div class="container">
+      <div class="section-heading text-center mb-5">
+        <span class="badge tech-badge">COURSE MODULES</span>
+        <h2>Detailed student learning path</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="curriculum-card">
+            <h4>Module 1: HTML</h4>
+            <ul>
+              <li>Structure, headings, paragraphs</li>
+              <li>Images, links, forms, tables</li>
+              <li>Semantic tags and accessibility</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="curriculum-card">
+            <h4>Module 2: CSS</h4>
+            <ul>
+              <li>Selectors, colors, typography</li>
+              <li>Box model, Flexbox, Grid</li>
+              <li>Responsive design and animations</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="curriculum-card">
+            <h4>Module 3: JavaScript</h4>
+            <ul>
+              <li>Variables, loops, functions</li>
+              <li>DOM manipulation and events</li>
+              <li>APIs, fetch, async/await</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="curriculum-card">
+            <h4>Module 4: Bootstrap</h4>
+            <ul>
+              <li>Grid system and utilities</li>
+              <li>Cards, navbars, forms, buttons</li>
+              <li>Building complete layouts</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="roadmap">
+    <div class="container">
+      <div class="section-heading text-center mb-5">
+        <span class="badge tech-badge">ROADMAP</span>
+        <h2>Learn in the right order</h2>
+      </div>
+      <div class="roadmap">
+        <div class="road-step">
+          <span>01</span>
+          <h4>HTML Basics</h4>
+          <p>Learn structure, tags, forms, and media elements.</p>
+        </div>
+        <div class="road-step">
+          <span>02</span>
+          <h4>CSS Styling</h4>
+          <p>Style layouts, colors, spacing, and animations.</p>
+        </div>
+        <div class="road-step">
+          <span>03</span>
+          <h4>JavaScript Logic</h4>
+          <p>Practice variables, functions, loops, DOM updates, and events.</p>
+        </div>
+        <div class="road-step">
+          <span>04</span>
+          <h4>Bootstrap UI</h4>
+          <p>Build responsive interfaces quickly with reusable components.</p>
+        </div>
+        <div class="road-step">
+          <span>05</span>
+          <h4>Projects</h4>
+          <p>Create portfolio pages, landing pages, and mini web apps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="guidance">
+    <div class="container">
+      <div class="section-heading text-center mb-5">
+        <span class="badge tech-badge">STUDENT GUIDE</span>
+        <h2>How to learn effectively</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="guide-card">
+            <h4>1. Read first</h4>
+            <p>Understand what each tag, property, or function does before writing code.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="guide-card">
+            <h4>2. Try examples</h4>
+            <p>Run small snippets and observe how the output changes step by step.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="guide-card">
+            <h4>3. Practice daily</h4>
+            <p>Spend 30–45 minutes each day solving tasks and building mini projects.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="guide-card">
+            <h4>4. Build real pages</h4>
+            <p>Apply your skills to forms, landing pages, portfolios, and dashboards.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="resources">
+    <div class="container">
+      <div class="section-heading text-center mb-5">
+        <span class="badge tech-badge">RESOURCES</span>
+        <h2>Everything a student needs</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="resource-card">
+            <h4>Tools you need</h4>
+            <ul>
+              <li>VS Code editor</li>
+              <li>Browser (Chrome or Edge)</li>
+              <li>Live Server extension</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="resource-card">
+            <h4>Study checklist</h4>
+            <ul>
+              <li>Learn syntax</li>
+              <li>Understand output</li>
+              <li>Practice with tasks</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="resource-card">
+            <h4>Helpful habits</h4>
+            <ul>
+              <li>Keep notes</li>
+              <li>Revisit mistakes</li>
+              <li>Ask questions often</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="projects">
+    <div class="container">
+      <div class="section-heading text-center mb-5">
+        <span class="badge tech-badge">EXERCISES</span>
+        <h2>Practice by building</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <h4>1. Personal Portfolio</h4>
+            <p>Create your profile page using HTML, CSS, and Bootstrap.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <h4>2. Contact Form</h4>
+            <p>Use JavaScript to validate inputs and show success messages.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="project-card">
+            <h4>3. Product Landing Page</h4>
+            <p>Build a responsive page with cards, hero section, pricing, and FAQ.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="lab">
+    <div class="container">
+      <div class="section-heading text-center mb-5">
+        <span class="badge tech-badge">LIVE LAB</span>
+        <h2>Practice with instant preview</h2>
+      </div>
+      <div class="lab-panel">
+        <div class="lab-toolbar">
+          <button class="lab-btn active" data-lab="html">HTML</button>
+          <button class="lab-btn" data-lab="css">CSS</button>
+          <button class="lab-btn" data-lab="js">JavaScript</button>
+          <button id="runLab" class="btn btn-primary btn-sm">Run Code</button>
+        </div>
+        <div class="lab-editor-wrap">
+          <textarea id="lab-html" class="lab-editor active">&lt;section class="demo-card"&gt;
+  &lt;h2&gt;Welcome to CyberNinjas&lt;/h2&gt;
+  &lt;p&gt;Build your first web page here.&lt;/p&gt;
+  &lt;button id="demoBtn"&gt;Click Me&lt;/button&gt;
+&lt;/section&gt;</textarea>
+          <textarea id="lab-css" class="lab-editor">.demo-card {
+  background: linear-gradient(90deg, #0ea5e9, #8b5cf6);
+  color: white;
+  padding: 1.5rem;
+  border-radius: 14px;
+  max-width: 420px;
+}
+button {
+  background: #fff;
+  color: #0f172a;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+}</textarea>
+          <textarea id="lab-js" class="lab-editor">document.getElementById('demoBtn')?.addEventListener('click', () => {
+  alert('You just ran your first JavaScript action!');
+});</textarea>
+        </div>
+        <iframe id="lab-preview" class="lab-preview" title="Live Preview"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5" id="faq">
+    <div class="container">
+      <div class="section-heading text-center mb-5">
+        <span class="badge tech-badge">FAQ</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1">Which language should I learn first?</button>
+          </h2>
+          <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Start with HTML because it defines the page structure, then move to CSS and JavaScript.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">Do I need Bootstrap?</button>
+          </h2>
+          <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">Bootstrap is optional, but it helps you build responsive websites faster with less code.</div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">How long does it take to learn?</button>
+          </h2>
+          <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">With consistent practice, you can build simple websites in a few weeks and stronger projects in a few months.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container text-center">
+      <p>© <span id="year"></span> CyberNinjas | Full Stack Learning Platform</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
